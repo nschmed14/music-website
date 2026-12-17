@@ -51,6 +51,23 @@
       theme('colors.gold.dim') 100%
     );
   }
+  /* Site name in the header: gold lettering with a glint of light that passes over it now and then */
+  .header-name {
+    @apply bg-clip-text text-transparent;
+    background-image:
+      linear-gradient(100deg, transparent 42%, rgb(255 248 222 / 0.95) 50%, transparent 58%),
+      linear-gradient(
+        175deg,
+        theme('colors.gold.bright') 0%,
+        theme('colors.gold.light') 35%,
+        theme('colors.gold.DEFAULT') 65%,
+        theme('colors.gold.dim') 100%
+      );
+    background-size: 250% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    background-position: 150% 0, 0 0;
+    animation: name-glint 10s ease-in-out 2s infinite;
+  }
   .glow-text {
     text-shadow: 0 0 18px rgb(246 220 143 / 0.35);
   }
@@ -123,6 +140,16 @@
 @keyframes btn-shine {
   to {
     transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes name-glint {
+  0% {
+    background-position: 150% 0, 0 0;
+  }
+  15%,
+  100% {
+    background-position: -50% 0, 0 0;
   }
 }
 

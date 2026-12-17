@@ -172,13 +172,25 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Center: name */}
+          {/* Center: name, with a gold line-and-diamond rule and "Saxophonist" beneath */}
           <Link
             to="/"
             onClick={onLogoClick}
-            className="gold-text whitespace-nowrap font-ringbearer text-[1.6rem] tracking-[0.06em] drop-shadow-[0_0_14px_rgb(246_220_143/0.25)] transition-[filter] duration-300 hover:drop-shadow-[0_0_18px_rgb(246_220_143/0.55)] sm:text-3xl desk:text-[clamp(2rem,2.3vw,2.6rem)]"
+            aria-label="Noah Schmedding, Saxophonist: Home"
+            className="group flex flex-col items-center leading-none drop-shadow-[0_0_14px_rgb(246_220_143/0.22)] transition-[filter] duration-500 hover:drop-shadow-[0_0_20px_rgb(246_220_143/0.5)]"
           >
-            Noah Schmedding
+            <span className="header-name whitespace-nowrap font-ringbearer text-[1.35rem] min-[360px]:text-[1.55rem] tracking-[0.07em] sm:text-[1.85rem] desk:text-[clamp(1.9rem,2.1vw,2.4rem)]">
+              Noah Schmedding
+            </span>
+            <span className="mt-1 flex items-center gap-2 desk:mt-1.5" aria-hidden="true">
+              <span className="h-px w-6 bg-gradient-to-r from-transparent to-gold/70 sm:w-10 desk:w-14" />
+              <span className="h-1 w-1 rotate-45 bg-gold/80" />
+              <span className="font-serif text-[0.62rem] font-medium uppercase tracking-[0.42em] text-gold-light/85 transition-colors duration-500 group-hover:text-gold-bright sm:text-[0.7rem] desk:text-xs">
+                Saxophonist
+              </span>
+              <span className="-ml-[0.42em] h-1 w-1 rotate-45 bg-gold/80" />
+              <span className="h-px w-6 bg-gradient-to-l from-transparent to-gold/70 sm:w-10 desk:w-14" />
+            </span>
           </Link>
 
           {/* Right: spacer keeps the name centered */}
