@@ -6,6 +6,8 @@
 
 import { useEffect, useState } from 'react';
 import PageLayout from './PageLayout';
+import Ornament from './Ornament';
+import Reveal from './Reveal';
 
 // Public reCAPTCHA v3 site key (safe to ship; the secret key lives on the server)
 const RECAPTCHA_KEY = import.meta.env.REACT_APP_RECAPTCHA_SITE_KEY || '6LflfyAsAAAAAOcGko460R1LoZvpvxveFIlXhvYc';
@@ -86,21 +88,22 @@ export default function Contact() {
   const sending = status === 'sending';
 
   return (
-    <PageLayout title="Contact" image="contact" position="33% center">
+    <PageLayout title="Contact">
       <div className="page-top mx-auto flex w-full max-w-7xl justify-center px-4 pb-12 sm:px-8 lg:justify-end">
         <div className="w-full max-w-lg space-y-6">
-          <section className="panel">
-            <h1 className="mb-5 text-center text-4xl font-light md:text-5xl">Contact Me</h1>
+          <Reveal as="section" className="panel">
+            <h1 className="gold-text pb-1 text-center text-4xl md:text-5xl">Contact Me</h1>
+            <Ornament className="mx-auto mb-6 mt-2 w-48 sm:w-56" />
 
             <form onSubmit={onSubmit} className="space-y-4" noValidate>
               <div aria-live="polite">
                 {status === 'sent' && (
-                  <p className="rounded-lg border border-green-600 bg-green-900/80 p-4">
+                  <p className="border border-gold/50 bg-gold/10 p-4 text-gold-light">
                     <span className="font-semibold">Message sent!</span> I'll get back to you within 24–48 hours.
                   </p>
                 )}
                 {error && (
-                  <p role="alert" className="rounded-lg border border-red-600 bg-red-900/80 p-4">
+                  <p role="alert" className="border border-red-400/50 bg-red-950/60 p-4 text-red-100">
                     {error}
                   </p>
                 )}
@@ -167,7 +170,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={sending}
-                className="flex w-full items-center justify-center rounded-lg border border-brown-border bg-brown px-6 py-3 font-medium transition-colors duration-200 hover:bg-brown-hover disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-gold w-full"
               >
                 {sending && (
                   <svg className="-ml-1 mr-3 h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,9 +181,9 @@ export default function Contact() {
                 {sending ? 'Sending…' : 'Send Message'}
               </button>
 
-              <div className="pt-2">
-                <p className="mb-2">When reaching out regarding a lesson inquiry, please include:</p>
-                <ul className="ml-5 list-disc space-y-1">
+              <div className="border-t border-gold/15 pt-5 text-lg">
+                <p className="mb-2 text-parchment/90">When reaching out regarding a lesson inquiry, please include:</p>
+                <ul className="ml-5 list-[square] space-y-1 text-parchment/80 marker:text-gold">
                   <li>The student's name and year in school</li>
                   <li>How many years the student has been playing</li>
                   <li>Your preferred lesson location</li>
@@ -188,7 +191,7 @@ export default function Contact() {
               </div>
 
               {RECAPTCHA_KEY && (
-                <p className="text-center text-xs text-gray-300">
+                <p className="text-center text-xs text-parchment-muted">
                   Protected by reCAPTCHA. Google{' '}
                   <a href="https://policies.google.com/privacy" className="underline" target="_blank" rel="noopener noreferrer">
                     Privacy
@@ -201,7 +204,7 @@ export default function Contact() {
                 </p>
               )}
             </form>
-          </section>
+          </Reveal>
         </div>
       </div>
     </PageLayout>

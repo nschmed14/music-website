@@ -5,16 +5,20 @@
  */
 
 import PageLayout from './PageLayout';
+import PageHeading from './PageHeading';
+import Reveal from './Reveal';
 
 export default function Bio() {
   return (
-    <PageLayout title="Bio" image="bio" position="66.67% center" overlay="bg-black/40">
-      <div className="page-top mx-auto w-full max-w-7xl px-4 pb-12 sm:px-8">
-        <h1 className="mb-6 text-4xl font-light sm:mb-8 md:text-5xl">Biography</h1>
+    <PageLayout title="Bio">
+      <div className="page-top mx-auto w-full max-w-7xl px-4 pb-16 sm:px-8">
+        <Reveal>
+          <PageHeading>Biography</PageHeading>
+        </Reveal>
 
-        <div className="panel max-w-3xl">
-          <div className="space-y-6 text-lg font-light leading-relaxed md:text-xl">
-            <p>
+        <Reveal delay={0.15} className="panel mt-8 max-w-3xl sm:mt-10">
+          <div className="space-y-6 text-lg leading-relaxed text-parchment/90 md:text-xl md:leading-relaxed">
+            <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-ringbearer first-letter:text-[4.2rem] first-letter:leading-[0.8] first-letter:text-gold-light">
               Noah Schmedding is a saxophonist and educator based in Madison, Wisconsin, where he received a Master of
               Music in Saxophone Performance at the University of Wisconsin-Madison. Noah's career in saxophone
               performance includes many significant engagements with both chamber music as well as large ensembles
@@ -34,7 +38,7 @@ export default function Bio() {
               University of Wisconsin-Madison include Dr. Matthew Koester, Dr. Andrew MacRossie, and Dr. Walt Puyear.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </PageLayout>
   );

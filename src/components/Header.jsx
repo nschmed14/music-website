@@ -1,13 +1,12 @@
 /**
  * @file Header.jsx
- * @description Fixed site header: desktop nav with sliding underline, mobile slide-out menu
+ * @description Fixed site header: name, desktop nav with sliding gold underline, mobile slide-out menu
  * @copyright 2025 Noah Schmedding. All Rights Reserved.
  */
 
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import logo from '../assets/Name Logo.png';
 import useHomeLinkClick from './useHomeLinkClick';
 
 const NAV_LINKS = [
@@ -20,7 +19,7 @@ const NAV_LINKS = [
 const DESKTOP_QUERY = '(min-width: 1024px) and (orientation: landscape)';
 
 function MenuButton({ open, onClick }) {
-  const bar = 'absolute left-0 h-0.5 w-6 rounded-full bg-white transition-all duration-300 ease-out';
+  const bar = 'absolute left-0 h-px w-6 bg-gold-light transition-all duration-300 ease-out';
   return (
     <button
       type="button"
@@ -46,7 +45,7 @@ function MobileMenu({ open, onClose }) {
         <>
           <motion.div
             key="backdrop"
-            className="fixed inset-0 top-20 z-40 bg-black/50 desk:hidden"
+            className="fixed inset-0 top-20 z-40 bg-ink/60 backdrop-blur-sm desk:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -58,7 +57,7 @@ function MobileMenu({ open, onClose }) {
             key="panel"
             id="mobile-menu"
             aria-label="Main"
-            className="fixed left-0 top-20 z-50 w-[300px] max-w-[85vw] overflow-hidden rounded-br-xl bg-brown-dark shadow-2xl desk:hidden"
+            className="fixed left-0 top-20 z-50 w-[300px] max-w-[85vw] overflow-hidden border-b border-r border-gold/25 bg-ink-900/95 shadow-[0_30px_60px_-10px_rgb(0_0_0/0.9)] backdrop-blur-md desk:hidden"
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
@@ -71,12 +70,12 @@ function MobileMenu({ open, onClose }) {
                 end
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-8 py-5 font-ringbearer text-[1.05rem] tracking-wide transition-colors ${
-                    i !== NAV_LINKS.length - 1 ? 'border-b border-brown-mid' : ''
+                  `flex items-center justify-between border-l-2 px-8 py-5 font-ringbearer text-lg tracking-wider transition-colors ${
+                    i !== NAV_LINKS.length - 1 ? 'border-b border-b-gold/10' : ''
                   } ${
                     isActive
-                      ? 'border-l-4 border-l-gold bg-gradient-to-r from-gold/10 via-brown-mid to-brown-dark text-white'
-                      : 'text-[#E8E0D5] hover:bg-brown-mid/60 hover:text-white'
+                      ? 'border-l-gold bg-gradient-to-r from-gold/15 to-transparent text-gold-bright'
+                      : 'border-l-transparent text-parchment/80 hover:bg-gold/5 hover:text-gold-light'
                   }`
                 }
               >
@@ -84,13 +83,11 @@ function MobileMenu({ open, onClose }) {
                   <>
                     <span>{link.name}</span>
                     <svg
-                      className={`h-5 w-5 text-gold transition-all duration-300 ${isActive ? 'opacity-100' : '-translate-x-2 opacity-0'}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+                      className={`h-3 w-3 text-gold transition-all duration-300 ${isActive ? 'opacity-100' : '-translate-x-2 opacity-0'}`}
+                      viewBox="0 0 12 12"
                       aria-hidden="true"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                      <path d="M6 0 L12 6 L6 12 L0 6 Z" fill="currentColor" />
                     </svg>
                   </>
                 )}
@@ -134,7 +131,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-20 bg-black/60 backdrop-blur-md desk:h-28">
+      <header className="fixed inset-x-0 top-0 z-50 h-20 bg-gradient-to-b from-ink/90 to-ink/60 backdrop-blur-md desk:h-24">
+        {/* Gold hairline along the bottom edge */}
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent" />
         <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center px-4 desk:px-8">
           {/* Left: hamburger (compact) or nav (desktop) */}
           <div className="flex items-center desk:pl-2">
@@ -147,8 +146,8 @@ export default function Header() {
                   to={link.path}
                   end
                   className={({ isActive }) =>
-                    `relative whitespace-nowrap px-1 pb-3 pt-1 font-ringbearer text-sm tracking-[0.06em] transition-transform duration-200 hover:scale-110 xl:text-base 2xl:text-xl ${
-                      isActive ? 'font-bold' : 'font-light'
+                    `relative whitespace-nowrap px-1 pb-3 pt-1 font-ringbearer text-base tracking-[0.1em] transition-colors duration-300 xl:text-lg 2xl:text-xl ${
+                      isActive ? 'glow-text text-gold-bright' : 'text-parchment/75 hover:text-gold-light'
                     }`
                   }
                 >
@@ -158,9 +157,13 @@ export default function Header() {
                       {isActive && (
                         <motion.span
                           layoutId="nav-underline"
-                          className="absolute inset-x-0 bottom-0 h-1 rounded-full bg-white"
+                          className="absolute inset-x-0 bottom-0 flex items-center"
                           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        />
+                        >
+                          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold" />
+                          <span className="mx-1 h-1.5 w-1.5 rotate-45 bg-gold-bright shadow-[0_0_8px_rgb(246_220_143/0.8)]" />
+                          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold" />
+                        </motion.span>
                       )}
                     </>
                   )}
@@ -169,21 +172,16 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* Center: logo */}
+          {/* Center: name */}
           <Link
             to="/"
             onClick={onLogoClick}
-            className="flex justify-center transition-opacity hover:opacity-80"
-            aria-label="Home"
+            className="gold-text whitespace-nowrap font-ringbearer text-[1.6rem] tracking-[0.06em] drop-shadow-[0_0_14px_rgb(246_220_143/0.25)] transition-[filter] duration-300 hover:drop-shadow-[0_0_18px_rgb(246_220_143/0.55)] sm:text-3xl desk:text-[clamp(2rem,2.3vw,2.6rem)]"
           >
-            <img
-              src={logo}
-              alt="Noah Schmedding"
-              className="h-10 w-auto max-w-[calc(100vw-8rem)] object-contain sm:h-11 desk:h-[clamp(4rem,3.4vw,4.75rem)]"
-            />
+            Noah Schmedding
           </Link>
 
-          {/* Right: spacer keeps the logo centered */}
+          {/* Right: spacer keeps the name centered */}
           <div />
         </div>
       </header>

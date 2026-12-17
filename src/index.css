@@ -19,29 +19,122 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    color-scheme: dark;
+    scrollbar-color: theme('colors.gold.dim') theme('colors.ink.DEFAULT');
   }
   body {
-    @apply bg-black text-white antialiased;
+    @apply bg-ink font-serif text-parchment antialiased;
+    font-size: 1.0625rem;
   }
   h1,
   h2,
   h3 {
-    @apply font-ringbearer;
+    @apply font-ringbearer font-normal;
+  }
+  ::selection {
+    @apply bg-gold/80 text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold/80 ring-offset-2 ring-offset-ink;
   }
 }
 
 @layer components {
-  /* Translucent brown card used on Bio and Contact */
+  /* Gold gradient lettering for headings and the site name */
+  .gold-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      175deg,
+      theme('colors.gold.bright') 0%,
+      theme('colors.gold.light') 35%,
+      theme('colors.gold.DEFAULT') 65%,
+      theme('colors.gold.dim') 100%
+    );
+  }
+  .glow-text {
+    text-shadow: 0 0 18px rgb(246 220 143 / 0.35);
+  }
+
+  /* Dark glass panel with a gold hairline border and ornamental corner brackets */
   .panel {
-    @apply rounded-xl border-2 border-black bg-brown/80 p-5 backdrop-blur-md sm:p-8;
+    @apply relative border border-gold/20 bg-ink-900/70 p-6 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(236_215_160/0.06)] backdrop-blur-md sm:p-9;
   }
+  .panel::before {
+    --c: theme('colors.gold.DEFAULT');
+    --s: 22px;
+    content: '';
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--s) 1.5px,
+      linear-gradient(var(--c), var(--c)) top left / 1.5px var(--s),
+      linear-gradient(var(--c), var(--c)) top right / var(--s) 1.5px,
+      linear-gradient(var(--c), var(--c)) top right / 1.5px var(--s),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--s) 1.5px,
+      linear-gradient(var(--c), var(--c)) bottom left / 1.5px var(--s),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--s) 1.5px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1.5px var(--s);
+    background-repeat: no-repeat;
+  }
+  /* Faint warm light pooled at the top of the panel */
+  .panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 60% at 50% 0%, rgb(201 165 92 / 0.08), transparent 70%);
+  }
+  .panel > * {
+    position: relative;
+    z-index: 1;
+  }
+
   .field {
-    @apply w-full rounded-lg border border-brown-border bg-brown-input/70 px-4 py-3 text-base text-white placeholder-gray-300 transition focus:border-brown-hover focus:outline-none focus:ring-2 focus:ring-brown-hover disabled:opacity-60;
+    @apply w-full rounded-sm border border-gold/20 bg-ink/60 px-4 py-3 text-lg text-parchment placeholder-parchment-muted/70 transition duration-300 focus:border-gold/70 focus:bg-ink/80 focus:shadow-[0_0_24px_-6px_rgb(201_165_92/0.5)] focus:outline-none focus:ring-0 disabled:opacity-60;
   }
+
+  /* Gold-outlined button with a light sweep on hover */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-sm border border-gold/60 bg-gradient-to-b from-gold/20 to-gold/5 px-7 py-3.5 font-serif text-sm font-medium uppercase tracking-[0.2em] text-gold-light transition duration-300 hover:border-gold-light hover:text-gold-bright hover:shadow-[0_0_30px_-4px_rgb(201_165_92/0.55)] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(246 220 143 / 0.25), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .btn-gold:hover::after {
+    animation: btn-shine 0.9s ease-out;
+  }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center rounded-sm border border-parchment/20 bg-ink/40 px-7 py-3.5 font-serif text-sm font-medium uppercase tracking-[0.2em] text-parchment backdrop-blur-sm transition duration-300 hover:border-gold/50 hover:text-gold-light;
+  }
+
   /* Space below the fixed header */
   .page-top {
-    @apply pt-28 desk:pt-40;
+    @apply pt-28 desk:pt-36;
   }
+}
+
+@keyframes btn-shine {
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+/* Film grain over everything, for texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Signature draw-on: each stroke in the SVG mask reveals the signature image. */
@@ -61,6 +154,45 @@
     stroke-dashoffset: 0;
   }
 }
+/* Once written: a band of light passes over the ink, then it settles into a soft glow */
+.signature-shine {
+  opacity: 0;
+}
+.signature-play .signature-shine {
+  animation: signature-shine 1.6s ease-in-out 3.3s forwards;
+}
+@keyframes signature-shine {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(var(--travel));
+    opacity: 1;
+  }
+}
+.signature-glow {
+  transition: filter 1.2s ease-out;
+}
+.signature-done .signature-glow {
+  filter: drop-shadow(0 0 14px rgb(246 220 143 / 0.35));
+}
+
+/* Fade-up for content that follows the signature */
+.after-signature {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.signature-play .after-signature {
+  animation: after-signature 1s ease-out forwards;
+  animation-delay: var(--delay, 3.4s);
+}
+@keyframes after-signature {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 /* reCAPTCHA v3 badge is hidden; the required notice is shown under the contact form. */
 .grecaptcha-badge {
@@ -71,13 +203,21 @@
   .signature-stroke {
     stroke-dashoffset: 0;
   }
-  .signature-play .signature-stroke {
+  .signature-play .signature-stroke,
+  .signature-play .signature-shine {
     animation: none;
+  }
+  .after-signature {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }

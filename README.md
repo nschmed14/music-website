@@ -11,8 +11,8 @@ The production version is exclusively deployed at: [https://noahsax.com](https:/
 ## 🛠️ Technical Stack
 
 *   **Frontend:** React 19 with React Router DOM v7
-*   **Styling:** Tailwind CSS v3 with custom configurations
-*   **Animations:** Framer Motion, SVG mask stroke animation (signature)
+*   **Styling:** Tailwind CSS v3 with a custom dark-and-gold theme (Ringbearer + EB Garamond)
+*   **Animations:** Framer Motion, SVG mask stroke animation (gold signature), canvas ember particles, cursor-following light
 *   **Integrations:** EmailJS (via Cloudflare Worker), reCAPTCHA v3, YouTube embeds
 *   **Build Tool:** Vite
 *   **Deployment:** Cloudflare Workers (static assets + contact API in `worker/`, config in `wrangler.jsonc`)

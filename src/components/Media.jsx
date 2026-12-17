@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import PageLayout from './PageLayout';
+import Reveal from './Reveal';
 
 const PHOTOS = [1, 2, 3, 4, 5, 6].map((n) => ({
   id: n,
@@ -40,8 +41,8 @@ const VIDEOS = [
 ];
 
 const TABS = [
-  { id: 'photo', label: 'Photo' },
   { id: 'video', label: 'Video' },
+  { id: 'photo', label: 'Photo' },
 ];
 
 /**
@@ -81,18 +82,13 @@ function YouTubeVideo({ id, title }) {
         loading="lazy"
         decoding="async"
       />
-      <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/10" />
-      <svg
-        className="absolute left-1/2 top-1/2 h-12 w-[4.25rem] -translate-x-1/2 -translate-y-1/2 drop-shadow-lg transition-transform duration-200 group-hover:scale-110"
-        viewBox="0 0 68 48"
-        aria-hidden="true"
-      >
-        <path
-          fill="#FF0000"
-          d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
-        />
-        <path fill="#FFFFFF" d="M45 24 27 14v20z" />
-      </svg>
+      <span className="absolute inset-0 bg-ink/30 transition-colors duration-500 group-hover:bg-ink/5" />
+      {/* Gold play button */}
+      <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold-light/70 bg-ink/60 text-gold-light shadow-[0_0_30px_-4px_rgb(201_165_92/0.6)] backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:border-gold-bright group-hover:text-gold-bright group-hover:shadow-[0_0_40px_0_rgb(246_220_143/0.6)] sm:h-20 sm:w-20">
+        <svg className="ml-1 h-6 w-6 sm:h-7 sm:w-7" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6 3.5v17l14-8.5z" />
+        </svg>
+      </span>
     </button>
   );
 }
@@ -101,19 +97,21 @@ function Videos() {
   return (
     <div className="mx-auto max-w-6xl space-y-10 lg:space-y-20">
       {VIDEOS.map((video, i) => (
-        <article
+        <Reveal
+          as="article"
           key={video.id}
-          className={`flex flex-col overflow-hidden rounded-xl shadow-2xl ${i % 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
+          className={`panel flex flex-col !p-0 ${i % 2 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
         >
-          <div className="relative aspect-video w-full overflow-hidden bg-black lg:w-2/3">
+          <div className="relative aspect-video w-full overflow-hidden bg-ink lg:w-2/3">
             <YouTubeVideo id={video.id} title={`${video.title} - ${video.composer}`} />
           </div>
-          <div className="flex w-full flex-col justify-center border-white/20 bg-black/50 p-6 backdrop-blur-sm max-lg:border-t lg:w-1/3 lg:border-x lg:p-8">
-            <h2 className="mb-3 text-2xl font-light md:text-3xl">{video.title}</h2>
-            <p className="mb-4 text-lg italic text-gray-300 md:text-xl">{video.composer}</p>
-            <p className="whitespace-pre-line leading-relaxed">{video.description}</p>
+          <div className="flex w-full flex-col justify-center p-6 lg:w-1/3 lg:p-8">
+            <h2 className="gold-text pb-1 text-2xl leading-snug md:text-3xl">{video.title}</h2>
+            <p className="mb-4 mt-1 text-xl italic text-gold-light/80">{video.composer}</p>
+            <div className="mb-4 h-px w-16 bg-gradient-to-r from-gold/60 to-transparent" />
+            <p className="whitespace-pre-line text-lg leading-relaxed text-parchment/85">{video.description}</p>
           </div>
-        </article>
+        </Reveal>
       ))}
     </div>
   );
@@ -138,11 +136,13 @@ function Lightbox({ index, onClose, onStep }) {
     };
   }, [onClose, onStep]);
 
-  const arrow = 'absolute top-1/2 z-10 -translate-y-1/2 rounded-full bg-black/50 p-3 text-white transition hover:bg-black/80';
+  const control =
+    'absolute z-10 rounded-full border border-gold/40 bg-ink/70 p-3 text-gold-light backdrop-blur-sm transition hover:border-gold-light hover:text-gold-bright hover:shadow-[0_0_20px_-2px_rgb(201_165_92/0.6)]';
+  const arrow = `${control} top-1/2 -translate-y-1/2`;
 
   return (
     <motion.div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 sm:p-10"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-md sm:p-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -159,16 +159,22 @@ function Lightbox({ index, onClose, onStep }) {
       aria-modal="true"
       aria-label="Photo viewer"
     >
-      <img
+      <motion.img
         key={photo.id}
         src={photo.full}
         alt={photo.alt}
-        className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+        className="max-h-full max-w-full border border-gold/25 object-contain shadow-[0_0_80px_-20px_rgb(201_165_92/0.5)]"
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
       />
+      <p className="absolute bottom-4 left-1/2 -translate-x-1/2 font-ringbearer text-sm tracking-[0.2em] text-gold-light/80">
+        {index + 1} / {PHOTOS.length}
+      </p>
       <button
         type="button"
-        className="absolute right-3 top-3 rounded-full bg-black/50 p-3 text-white transition hover:bg-black/80"
+        className={`${control} right-3 top-3`}
         onClick={onClose}
         aria-label="Close"
         autoFocus
@@ -216,21 +222,23 @@ function Photos() {
     <>
       <div className="mx-auto max-w-7xl columns-1 gap-6 sm:columns-2 lg:columns-3">
         {PHOTOS.map((photo, i) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => setOpen(i)}
-            className="group mb-6 block w-full break-inside-avoid overflow-hidden rounded-xl bg-black/20 shadow-lg transition-shadow duration-300 hover:shadow-2xl"
-            aria-label={`View ${photo.alt}`}
-          >
-            <img
-              src={photo.thumb}
-              alt={photo.alt}
-              className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              decoding="async"
-            />
-          </button>
+          <Reveal key={photo.id} delay={(i % 3) * 0.08} className="mb-6 break-inside-avoid">
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              className="group relative block w-full overflow-hidden border border-gold/15 bg-ink/40 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.9)] transition duration-500 hover:border-gold/60 hover:shadow-[0_0_40px_-10px_rgb(201_165_92/0.55)]"
+              aria-label={`View ${photo.alt}`}
+            >
+              <img
+                src={photo.thumb}
+                alt={photo.alt}
+                className="h-auto w-full transition duration-700 group-hover:scale-105 group-hover:brightness-110"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-0" />
+            </button>
+          </Reveal>
         ))}
       </div>
       <AnimatePresence>{open !== null && <Lightbox index={open} onClose={close} onStep={step} />}</AnimatePresence>
@@ -241,33 +249,70 @@ function Photos() {
 export default function Media() {
   const [activeTab, setActiveTab] = useState('video');
 
+  // Arrow keys move between tabs (standard tablist behavior)
+  const onTabKey = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = TABS.findIndex((t) => t.id === activeTab);
+    const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length];
+    setActiveTab(next.id);
+    document.getElementById(`tab-${next.id}`)?.focus();
+  };
+
   return (
-    <PageLayout title="Media" image="media" position="left center">
+    <PageLayout title="Media">
       <div className="page-top px-4 pb-16 sm:px-8">
         <h1 className="sr-only">Media</h1>
-        <div className="mb-10 flex justify-center gap-4 sm:mb-16 sm:gap-6" role="tablist" aria-label="Media type">
-          {TABS.map((tab) => {
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`rounded-xl border px-8 py-3 font-ringbearer text-lg transition-all duration-300 sm:px-10 sm:py-4 sm:text-xl ${
-                  active
-                    ? 'scale-105 border-white/30 bg-black/60 shadow-lg backdrop-blur-md'
-                    : 'border-white/10 bg-black/40 backdrop-blur-sm hover:scale-[1.02] hover:bg-black/50'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        <div className="mb-10 flex justify-center sm:mb-16">
+          <div
+            className="inline-flex gap-1 border border-gold/25 bg-ink/60 p-1 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.9)] backdrop-blur-md"
+            role="tablist"
+            aria-label="Media type"
+            onKeyDown={onTabKey}
+          >
+            {TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls="media-panel"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative px-8 py-2.5 font-ringbearer text-lg tracking-wider transition-colors duration-300 sm:px-12 sm:py-3 sm:text-xl ${
+                    active ? 'glow-text text-gold-bright' : 'text-parchment/70 hover:text-gold-light'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="media-tab"
+                      className="absolute inset-0 border border-gold/60 bg-gradient-to-b from-gold/20 to-gold/5"
+                      transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div role="tabpanel">{activeTab === 'video' ? <Videos /> : <Photos />}</div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeTab}
+            id="media-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+          >
+            {activeTab === 'video' ? <Videos /> : <Photos />}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </PageLayout>
   );

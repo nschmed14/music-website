@@ -14,19 +14,38 @@ module.exports = {
         desk: { raw: '(min-width: 1024px) and (orientation: landscape)' },
       },
       colors: {
-        brown: {
-          DEFAULT: '#5C4033',
-          dark: '#2A1A0F',
-          mid: '#3A2515',
-          input: '#4A2C2A',
-          border: '#6B4F4F',
-          hover: '#8B5A5A',
-          muted: '#8B7355',
+        // Near-black with a warm cast: backgrounds, panels, inputs
+        ink: {
+          DEFAULT: '#0a0806',
+          900: '#0f0c09',
+          800: '#17120d',
+          700: '#221a12',
         },
-        gold: '#D4AF37',
+        // Burnished gold: accents, borders, headings
+        gold: {
+          DEFAULT: '#c9a55c',
+          light: '#ecd7a0',
+          bright: '#f6dc8f',
+          dim: '#8c7442',
+        },
+        // Warm off-white for body text
+        parchment: {
+          DEFAULT: '#ebe3d2',
+          muted: '#ad9f88',
+        },
       },
       fontFamily: {
         ringbearer: ['Ringbearer', 'serif'],
+        serif: ['"EB Garamond Variable"', 'Garamond', 'Georgia', 'serif'],
+      },
+      keyframes: {
+        'slow-zoom': {
+          from: { transform: 'scale(1.02)' },
+          to: { transform: 'scale(1.1)' },
+        },
+      },
+      animation: {
+        'slow-zoom': 'slow-zoom 40s ease-in-out infinite alternate',
       },
     },
   },
